@@ -14,13 +14,10 @@ from django.db.models import Q, prefetch_related_objects
 from django.views.generic import DetailView
 from django.contrib import messages
 from django.contrib.admin.views.decorators import staff_member_required
-from apps.users.utils import generate_verification_code
 from django.utils import timezone
-from datetime import timedelta
 from django.db.models import Avg
-from django.db import transaction
+from apps.users.services.verification import issue_verification_code
 
-from apps.users.tasks import send_verification_email
 
 
 
@@ -124,20 +121,7 @@ def signup(request):
             user = form.save(commit=False)
             user.is_active = False
             user.save()
-            code = generate_verification_code()
-            EmailVerificationCode.objects.update_or_create(
-                user=user,
-                defaults={
-                    "code": code,
-                    "expires_at": timezone.now() + timedelta(minutes=10),
-                    "attempts": 0,
-                    "last_sent_at": timezone.now(),
-                },
-            )
-
-            transaction.on_commit(
-                lambda: send_verification_email.delay(user.id, code)
-            )
+            issue_verification_code(user)
 
             request.session["verification_user_id"] = user.id
 
@@ -163,11 +147,7 @@ def login_view(request):
         inactive_user = User.objects.filter(username=username, is_active=False).first()
 
         if inactive_user and inactive_user.check_password(password):
-            code = generate_verification_code()
-
-            transaction.on_commit(
-                lambda: send_verification_email.delay(inactive_user.id, code)
-            )
+            issue_verification_code(inactive_user)
 
             request.session["verification_user_id"] = inactive_user.id
 
@@ -414,19 +394,7 @@ def resend_verification_code(request):
         )
         return render_index_with_auth_modal(request, form, "verify_email", user.email)
 
-    code = generate_verification_code()
-
-    verification.code = code
-    verification.attempts = 0
-    verification.last_sent_at = timezone.now()
-    verification.expires_at = timezone.now() + timedelta(minutes=10)
-    verification.save(
-        update_fields=["code", "attempts", "last_sent_at", "expires_at"]
-    )
-
-    transaction.on_commit(
-        lambda: send_verification_email.delay(user.id, code)
-    )
+    issue_verification_code(user)
 
     return render_index_with_auth_modal(
         request,
