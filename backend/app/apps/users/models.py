@@ -96,11 +96,10 @@ class ReviewLike(models.Model):
     )
     created_at = models.DateTimeField(auto_now_add=True)
 
-
-class Meta:
-    constraints = [
-        models.UniqueConstraint(
-            fields=["review", "user"],
-            name="unique_like_per_user_review",
-        )
-    ]
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(
+                fields=["review", "user"],
+                name="unique_like_per_user_review",
+            )
+        ]

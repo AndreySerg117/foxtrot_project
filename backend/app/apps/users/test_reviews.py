@@ -1,7 +1,8 @@
 import pytest
 from django.db.models import Avg
 
-from apps.users.models import Review, Shop, User
+from apps.users.models import Review, Shop, User, ReviewLike
+from django.db import IntegrityError, transaction
 
 
 @pytest.mark.django_db
@@ -44,3 +45,28 @@ def test_average_rating():
 
     assert average_rating == 3
     assert reviews_count == 2
+
+
+def test_restrictions_likes(regular_shop, regular_user, regular_liking_user):
+    shop = regular_shop
+    author = regular_user
+    liking_user = regular_liking_user
+
+    review = Review.objects.create(
+        shop=shop,
+        user=author,
+        rating=5,
+        comment="Good shop",
+    )
+
+    ReviewLike.objects.create(
+        review=review,
+        user=liking_user,
+    )
+
+    with pytest.raises(IntegrityError):
+        with transaction.atomic():
+            ReviewLike.objects.create(
+                review=review,
+                user=liking_user,
+            )
