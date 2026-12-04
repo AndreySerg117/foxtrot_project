@@ -6,6 +6,7 @@ from apps.users.forms import (
     ReviewForm,
     ReviewReplyForm
 )
+from apps.users.services.reviews import create_review
 from django.contrib.auth import login, logout
 from django.contrib.auth.decorators import login_required
 from apps.users.models import User, Shop, EmailVerificationCode, Review, ReviewLike
@@ -17,9 +18,6 @@ from django.contrib.admin.views.decorators import staff_member_required
 from django.utils import timezone
 from django.db.models import Avg
 from apps.users.services.verification import issue_verification_code
-
-
-
 
 
 def index(request):
@@ -329,12 +327,12 @@ class ShopDetailView(DetailView):
             return redirect("index")
         form = ReviewForm(request.POST)
         if form.is_valid():
-            review = form.save(commit=False)
-            review.shop = self.object
-            review.user = request.user
-            if Review.objects.filter(shop=self.object, user=request.user).exists():
-                return redirect("shop_detail", pk=self.object.pk)
-            review.save()
+            create_review(
+                shop=self.object,
+                user=request.user,
+                rating=form.cleaned_data["rating"],
+                comment=form.cleaned_data["comment"],
+            )
 
             return redirect("shop_detail", pk=self.object.pk)
 

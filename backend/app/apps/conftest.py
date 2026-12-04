@@ -4,6 +4,7 @@ from django.contrib.auth import get_user_model
 from apps.users.models import Shop
 
 
+
 @pytest.fixture
 def regular_user(db):
     User = get_user_model()
