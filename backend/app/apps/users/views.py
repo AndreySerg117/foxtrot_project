@@ -15,6 +15,7 @@ from django.db.models import Q, prefetch_related_objects
 from django.views.generic import DetailView
 from django.contrib import messages
 from django.contrib.admin.views.decorators import staff_member_required
+from django.core.paginator import Paginator
 from django.utils import timezone
 from django.db.models import Avg
 from apps.users.services.verification import issue_verification_code
@@ -40,7 +41,18 @@ def index(request):
             messages.error(request, f"Нічого не знайдено для запиту '{q}' ")
     prefetch_related_objects(shops, "sellers")
 
-    return render(request, "index.html", context={"shops": shops})
+    pagination = Paginator(shops, 6)
+    page_number = request.GET.get('page', '1')
+    page_obj = pagination.get_page(page_number)
+
+    return render(
+        request,
+        "index.html",
+        context={
+            "shops": page_obj.object_list,
+            "page_obj": page_obj,
+        },
+    )
 
 
 def render_index_with_auth_modal(request, form, active_modal, email=None, success_message=None):
