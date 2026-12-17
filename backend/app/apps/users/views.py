@@ -317,7 +317,9 @@ class ShopDetailView(DetailView):
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
 
-        reviews = self.object.reviews.select_related("user").order_by("-created_at")
+        reviews = (self.object.reviews.select_related("user").order_by("-created_at")
+                   .prefetch_related("likes", "replies__user"))
+
         average_rating = reviews.aggregate(Avg("rating"))["rating__avg"]
         reviews_count = reviews.count()
 
