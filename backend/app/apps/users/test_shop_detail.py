@@ -47,12 +47,17 @@ def count_queries(client, shop):
 def test_shop_detail_query_count(client):
     small_shop = Shop.objects.create(title="Small shop", description="3 reviews")
     big_shop = Shop.objects.create(title="Big shop", description="10 reviews")
+    huge_shop = Shop.objects.create(title="Huge shop", description="100 reviews")
 
     create_reviews(small_shop, 3)
     create_reviews(big_shop, 10)
+    create_reviews(huge_shop, 100)
+
+    client.get(reverse("shop_detail", args=[3]))
 
     small_queries = count_queries(client, small_shop)
     big_queries = count_queries(client, big_shop)
+    huge_queries = count_queries(client, huge_shop)
 
-    print(f"3 reviews:  {small_queries} requests")
-    print(f"10 reviews: {big_queries} requests")
+    assert small_queries == big_queries
+    assert big_queries == huge_queries
