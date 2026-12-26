@@ -53,7 +53,7 @@ def test_shop_detail_query_count(client):
     create_reviews(big_shop, 10)
     create_reviews(huge_shop, 100)
 
-    client.get(reverse("shop_detail", args=[3]))
+    client.get(reverse("shop_detail", args=[small_shop.pk]))
 
     small_queries = count_queries(client, small_shop)
     big_queries = count_queries(client, big_shop)
