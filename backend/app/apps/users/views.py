@@ -18,6 +18,7 @@ from django.contrib.admin.views.decorators import staff_member_required
 from django.core.paginator import Paginator
 from django.utils import timezone
 from django.db.models import Avg
+from django.views.decorators.http import require_http_methods
 from apps.users.services.verification import issue_verification_code
 
 
@@ -433,6 +434,7 @@ def review_reply_create(request, pk):
 
 
 @login_required
+@require_http_methods(["POST"])
 def review_like_toggle(request, pk):
     review = get_object_or_404(Review, pk=pk)
 
