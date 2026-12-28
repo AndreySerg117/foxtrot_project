@@ -16,16 +16,42 @@
       <form method="POST" enctype="multipart/form-data" class="space-y-4">
         {% csrf_token %}
 
-        <div>
+                <div>
           <label class="block text-sm text-gray-400 mb-1">Username</label>
           <input type="text" name="username" required
+            value="{{ form.username.value|default:'' }}"
             class="w-full bg-gray-700 border border-gray-600 text-white rounded-lg px-4 py-2 focus:ring-2 focus:ring-blue-500 focus:outline-none">
+          {% if form.username.errors %}
+            <p class="mt-1 text-sm text-red-400">{{ form.username.errors.0 }}</p>
+          {% endif %}
+        </div>
+
+        <div>
+          <label class="block text-sm text-gray-400 mb-1">Email</label>
+          <input type="email" name="email" required
+            value="{{ form.email.value|default:'' }}"
+            class="w-full bg-gray-700 border border-gray-600 text-white rounded-lg px-4 py-2 focus:ring-2 focus:ring-blue-500 focus:outline-none">
+          {% if form.email.errors %}
+            <p class="mt-1 text-sm text-red-400">{{ form.email.errors.0 }}</p>
+          {% endif %}
         </div>
 
         <div>
           <label class="block text-sm text-gray-400 mb-1">Password</label>
-          <input type="password" name="password" required
+          <input type="password" name="password1" required
             class="w-full bg-gray-700 border border-gray-600 text-white rounded-lg px-4 py-2 focus:ring-2 focus:ring-blue-500 focus:outline-none">
+          {% if form.password1.errors %}
+            <p class="mt-1 text-sm text-red-400">{{ form.password1.errors.0 }}</p>
+          {% endif %}
+        </div>
+
+        <div>
+          <label class="block text-sm text-gray-400 mb-1">Повторіть пароль</label>
+          <input type="password" name="password2" required
+            class="w-full bg-gray-700 border border-gray-600 text-white rounded-lg px-4 py-2 focus:ring-2 focus:ring-blue-500 focus:outline-none">
+          {% if form.password2.errors %}
+            <p class="mt-1 text-sm text-red-400">{{ form.password2.errors.0 }}</p>
+          {% endif %}
         </div>
 
         <div>
