@@ -18,7 +18,8 @@ def test_staff_can_create_user(client):
     response = client.post(reverse("user_create"), {
         "username": "new_seller",
         "email": "seller@example.com",
-        "password": "SellerPass123!",
+        "password1": "SellerPass123!",
+        "password2": "SellerPass123!",
         "first_name": "Ivan",
         "last_name": "Petrenko",
         "patronymic": "Test",
@@ -44,7 +45,8 @@ def test_user_create_duplicate_email_shows_error(client):
     client.post(reverse("user_create"), {
         "username": "new_seller",
         "email": "seller@example.com",
-        "password": "SellerPass123!",
+        "password1": "SellerPass123!",
+        "password2": "SellerPass123!",
         "first_name": "Ivan",
         "last_name": "Petrenko",
         "patronymic": "Test",
@@ -55,7 +57,8 @@ def test_user_create_duplicate_email_shows_error(client):
     response = client.post(reverse("user_create"), {
         "username": "another_seller",
         "email": "seller@example.com",
-        "password": "SellerPass123!",
+        "password1": "SellerPass123!",
+        "password2": "SellerPass123!",
         "first_name": "Ivan",
         "last_name": "Petrenko",
         "patronymic": "Test",
@@ -81,7 +84,8 @@ def test_user_create_missing_required_field_shows_error(client):
     response = client.post(reverse("user_create"), {
         "username": "",
         "email": "seller@example.com",
-        "password": "SellerPass123!",
+        "password1": "SellerPass123!",
+        "password2": "SellerPass123!",
         "first_name": "Ivan",
         "last_name": "Petrenko",
         "patronymic": "Test",
@@ -100,7 +104,8 @@ def test_regular_user_cannot_create_user(client, regular_user):
     response = client.post(reverse("user_create"), {
         "username": "new_seller",
         "email": "seller@example.com",
-        "password": "SellerPass123!",
+        "password1": "SellerPass123!",
+        "password2": "SellerPass123!",
         "first_name": "Ivan",
         "last_name": "Petrenko",
         "patronymic": "Test",

@@ -4,7 +4,8 @@ from apps.users.forms import (
     CustomUserCreationForm,
     EmailVerificationForm,
     ReviewForm,
-    ReviewReplyForm
+    ReviewReplyForm,
+    StaffUserCreationForm
 )
 from apps.users.services.reviews import create_review
 from django.contrib.auth import login, logout
@@ -211,23 +212,18 @@ def crud_users(request):
 
 @staff_member_required(login_url='/user/redirect/')
 def user_create(request):
-    shop = Shop.objects.all()
     if request.method == 'POST':
-        user = User.objects.create_user(
-            username=request.POST.get('username'),
-            first_name=request.POST.get('first_name'),
-            last_name=request.POST.get('last_name'),
-            patronymic=request.POST.get('patronymic'),
-            document_in_passport=request.POST.get('document_in_passport'),
-            nn_in_passport=request.POST.get('nn_in_passport'),
-            password=request.POST.get('password'),
-        )
-        shop_id = request.POST.get('shop')
-        if shop_id:
-            user.shop_id = shop_id
-            user.save()
-        return redirect('crud_users')
-    return render(request, 'user_create.html', {'shops': shop})
+        form = StaffUserCreationForm(request.POST)
+        if form.is_valid():
+            form.save()
+            return redirect('crud_users')
+    else:
+        form = StaffUserCreationForm()
+
+    return render(request, 'user_create.html', {
+        'form': form,
+        'shops': Shop.objects.all(),
+    })
 
 
 @staff_member_required(login_url='/user/redirect/')

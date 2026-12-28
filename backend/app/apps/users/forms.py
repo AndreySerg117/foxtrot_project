@@ -107,4 +107,11 @@ class ReviewReplyForm(forms.ModelForm):
         }
 
 
+class StaffUserCreationForm(CustomUserCreationForm):
+    class Meta:
+        model = User
+        fields = CustomUserCreationForm.Meta.fields + (
+            "first_name", "last_name", "patronymic",
+            "document_in_passport", "nn_in_passport", "shop",
+        )
 
