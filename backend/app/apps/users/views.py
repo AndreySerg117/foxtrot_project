@@ -5,7 +5,8 @@ from apps.users.forms import (
     EmailVerificationForm,
     ReviewForm,
     ReviewReplyForm,
-    StaffUserCreationForm
+    StaffUserCreationForm,
+    ShopForm
 )
 from apps.users.services.reviews import create_review
 from django.contrib.auth import login, logout
@@ -272,13 +273,16 @@ def crud_shops(request):
 @staff_member_required(login_url='/user/redirect/')
 def shop_create(request):
     if request.method == 'POST':
-        Shop.objects.create(
-            title=request.POST.get('title'),
-            description=request.POST.get('description'),
-            poster=request.FILES.get('poster'),
-        )
-        return redirect('crud_shops')
-    return render(request, 'shop_create.html')
+        form = ShopForm(request.POST, request.FILES)
+        if form.is_valid():
+            form.save()
+            return redirect('crud_shops')
+    else:
+        form = ShopForm()
+
+    return render(request, 'shop_create.html', {
+        'form': form,
+    })
 
 
 @staff_member_required(login_url='/user/redirect/')

@@ -2,7 +2,7 @@ from django.contrib.auth.forms import UserCreationForm, AuthenticationForm
 from django.contrib.auth import get_user_model
 from django import forms
 from django.core.exceptions import ValidationError
-from apps.users.models import Review, ReviewReply
+from apps.users.models import Review, ReviewReply, Shop
 
 User = get_user_model()
 
@@ -115,3 +115,8 @@ class StaffUserCreationForm(CustomUserCreationForm):
             "document_in_passport", "nn_in_passport", "shop",
         )
 
+
+class ShopForm(forms.ModelForm):
+    class Meta:
+        model = Shop
+        fields = ("title", "poster", "description")
