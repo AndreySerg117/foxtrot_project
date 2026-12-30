@@ -20,19 +20,30 @@
         <div>
           <label class="block text-sm text-gray-400 mb-1">Назва</label>
           <input type="text" name="title" required
-            class="w-full bg-gray-700 border border-gray-600 text-white rounded-lg px-4 py-2 focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                  value="{{ form.title.value|default:'' }}"
+                 class="w-full bg-gray-700 border border-gray-600 text-white rounded-lg px-4 py-2 focus:ring-2 focus:ring-blue-500 focus:outline-none">
+          {% if form.title.errors %}
+          <p class="mt-1 text-sm text-red-400">{{ form.title.errors.0 }}</p>
+          {% endif %}
         </div>
 
         <div>
           <label class="block text-sm text-gray-400 mb-1">Опис</label>
           <input type="text" name="description" required
-            class="w-full bg-gray-700 border border-gray-600 text-white rounded-lg px-4 py-2 focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                  value="{{ form.description.value|default:'' }}"
+                 class="w-full bg-gray-700 border border-gray-600 text-white rounded-lg px-4 py-2 focus:ring-2 focus:ring-blue-500 focus:outline-none">
+          {% if form.description.errors %}
+          <p class="mt-1 text-sm text-red-400">{{ form.description.errors.0 }}</p>
+          {% endif %}
         </div>
 
         <div>
           <label class="block text-sm text-gray-400 mb-1">Фото</label>
           <input type="file" name="poster" accept="image/*"
-            class="w-full bg-gray-700 border border-gray-600 text-white rounded-lg px-4 py-2 focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                 class="w-full bg-gray-700 border border-gray-600 text-white rounded-lg px-4 py-2 focus:ring-2 focus:ring-blue-500 focus:outline-none">
+          {% if form.poster.errors %}
+          <p class="mt-1 text-sm text-red-400">{{ form.poster.errors.0 }}</p>
+          {% endif %}
         </div>
 
         <button type="submit" class="w-full py-2 bg-gradient-to-r from-blue-500 to-blue-700 hover:bg-gradient-to-br text-white font-medium rounded-full transition-all">
