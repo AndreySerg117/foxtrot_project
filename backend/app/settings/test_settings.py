@@ -1,5 +1,8 @@
 from .settings import *  # noqa: F403
 from .settings import BASE_DIR
+import tempfile
+
+MEDIA_ROOT = tempfile.mkdtemp()
 
 DATABASES = {
     "default": {
